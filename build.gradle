@@ -8,24 +8,26 @@ version = '1.0'
 repositories {
     mavenCentral()
     maven { url = 'https://hub.spigotmc.org/nexus/content/repositories/snapshots/' }
-    maven { url 'https://repo.skriptlang.org/releases' }
+    maven { url = 'https://repo.skriptlang.org/releases' }
 }
 
 dependencies {
     compileOnly 'org.spigotmc:spigot-api:1.16.5-R0.1-SNAPSHOT'
     compileOnly 'org.jetbrains:annotations:24.0.1'
     compileOnly 'com.github.SkriptLang:Skript:2.6.4'
-    compileOnly files('libs/ProtocolLib.jar')
-    implementation files('libs/ProtocolLib.jar')
+
+    compileOnly files('C:\\Users\\fabio\\IdeaProjects\\KProfissionsCore\\libs\\ProtocolLib.jar')
 }
-// Caminho do servidor externo
-def serverPluginsDir = "/home/kendo/minecraft-spigot/plugins"
+
+// Pasta plugins do teu servidor Minecraft
+def serverPluginsDir = "C:\\Users\\fabio\\Desktop\\opdark\\plugins"
 
 tasks.register("deployPlugin", Copy) {
     description = "Copia o JAR do plugin para a pasta plugins do servidor"
     group = "minecraft"
 
     dependsOn(tasks.build)
+
     from("$buildDir/libs/${rootProject.name}-${version}.jar")
     into(serverPluginsDir)
 }
@@ -33,10 +35,13 @@ tasks.register("deployPlugin", Copy) {
 tasks.build.finalizedBy(tasks.named("deployPlugin"))
 
 def targetJavaVersion = 16
+
 java {
     def javaVersion = JavaVersion.toVersion(targetJavaVersion)
+
     sourceCompatibility = javaVersion
     targetCompatibility = javaVersion
+
     if (JavaVersion.current() < javaVersion) {
         toolchain.languageVersion = JavaLanguageVersion.of(targetJavaVersion)
     }
@@ -52,8 +57,10 @@ tasks.withType(JavaCompile).configureEach {
 
 processResources {
     def props = [version: version]
+
     inputs.properties props
     filteringCharset 'UTF-8'
+
     filesMatching('plugin.yml') {
         expand props
     }

@@ -4,6 +4,7 @@ import kendo.me.kproffesionscore.commands.profession.ProfessionPerfilCommand;
 import kendo.me.kproffesionscore.commands.profession.admin.subcommands.ProfessionAdminCommands;
 import kendo.me.kproffesionscore.entities.events.combatente.roger.AceAirSlash;
 import kendo.me.kproffesionscore.entities.events.combatente.roger.AceSlash;
+import kendo.me.kproffesionscore.entities.events.haki.rei.HakiTestListener;
 import kendo.me.kproffesionscore.entities.events.medic.*;
 import kendo.me.kproffesionscore.entities.manager.EntityManager;
 import kendo.me.kproffesionscore.builder.menu.handlers.MenuHandler;
@@ -103,6 +104,7 @@ public final class KProfessionsCore extends JavaPlugin {
         new AceSlash(this);
         new AceAirSlash(this);
         new BandageConsumeEvent(this);
+        new HakiTestListener(this);
     }
 }
 

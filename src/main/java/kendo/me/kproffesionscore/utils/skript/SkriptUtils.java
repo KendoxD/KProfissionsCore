@@ -53,4 +53,37 @@ public class SkriptUtils {
 
         return (vit + modosVit) * formasVit; //
     }
+
+    /**
+     * Calcula a Inteligência final com modos / formas.
+     * Fórmula: (int + modos.int) * formas.int
+     * Usada, entre outras coisas, como o principal componente do Poder de
+     * Haki (ver classe HakiPower) — na lore, Haoshoku Haki é ligado à força
+     * de vontade/espírito, então INT pesa mais que os outros status ali.
+     * @param player
+     */
+    public static double getFinalIntelligence(@NotNull Player player) {
+        double intel = getSkriptVariable(player, "int");
+        double modosInt = getSkriptVariable(player, "modos.int");
+        double formasInt = getSkriptVariable(player, "formas.int");
+
+        if (formasInt <= 0) formasInt = 1;
+
+        return (intel + modosInt) * formasInt;
+    }
+
+    /**
+     * Calcula a Destreza final com modos / formas.
+     * Fórmula: (dex + modos.dex) * formas.dex
+     * @param player
+     */
+    public static double getFinalDexterity(@NotNull Player player) {
+        double dex = getSkriptVariable(player, "dex");
+        double modosDex = getSkriptVariable(player, "modos.dex");
+        double formasDex = getSkriptVariable(player, "formas.dex");
+
+        if (formasDex <= 0) formasDex = 1;
+
+        return (dex + modosDex) * formasDex;
+    }
 }
